@@ -1,0 +1,113 @@
+python
+java
+javascript
+typescript
+c++
+c#
+ruby
+go
+rust
+swift
+kotlin
+scala
+r
+matlab
+php
+html
+css
+react
+angular
+vue
+nodejs
+express
+django
+flask
+fastapi
+spring
+next.js
+tailwind
+sql
+mysql
+postgresql
+mongodb
+redis
+elasticsearch
+sqlite
+cassandra
+dynamodb
+tensorflow
+pytorch
+keras
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+xgboost
+lightgbm
+machine learning
+deep learning
+natural language processing
+nlp
+computer vision
+reinforcement learning
+llm
+transformer
+bert
+gpt
+langchain
+huggingface
+neural network
+tfidf
+tf-idf
+cosine similarity
+vectorization
+tokenization
+information retrieval
+recommendation system
+feature engineering
+classification
+regression
+clustering
+dimensionality reduction
+data science
+data analysis
+data visualization
+data engineering
+etl
+hadoop
+spark
+kafka
+airflow
+dbt
+tableau
+power bi
+aws
+azure
+gcp
+docker
+kubernetes
+terraform
+ansible
+linux
+bash
+git
+github
+gitlab
+ci/cd
+jenkins
+devops
+rest api
+graphql
+microservices
+agile
+scrum
+system design
+object oriented programming
+oop
+data structures
+algorithms
+distributed systems
+multithreading
+concurrency
+design patterns

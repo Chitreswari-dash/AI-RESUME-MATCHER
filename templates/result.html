@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Results — AI Resume Matcher{% endblock %}
+
+{% block content %}
+<div class="results-header">
+  <a href="{{ url_for('main.index') }}" class="back-link">← Analyze Another</a>
+  <h1>Match Analysis</h1>
+</div>
+
+<!-- ── Score card ── -->
+<div class="score-section">
+  <div class="score-ring" style="--score-color: {{ results.score_color }}">
+    <div class="score-ring-inner">
+      <span class="score-value">{{ results.match_score }}%</span>
+      <span class="score-label-text">{{ results.score_label }}</span>
+    </div>
+  </div>
+
+  <div class="score-meta">
+    <div class="meta-item">
+      <span class="meta-num">{{ results.matching_skills | length }}</span>
+      <span class="meta-label">Skills matched</span>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <span class="meta-num">{{ results.missing_skills | length }}</span>
+      <span class="meta-label">Skills missing</span>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <span class="meta-num">{{ results.jd_skill_count }}</span>
+      <span class="meta-label">JD skills detected</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Recommendations ── -->
+{% if results.recommendations %}
+<div class="result-card">
+  <h2 class="card-title">💡 ATS Recommendations</h2>
+  <ul class="rec-list">
+    {% for rec in results.recommendations %}
+      <li class="rec-item">{{ rec }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<!-- ── Skills grid ── -->
+<div class="skills-grid">
+
+  <!-- Matching -->
+  <div class="result-card skill-col">
+    <h2 class="card-title match-title">
+      ✓ Matching Skills
+      <span class="badge badge-green">{{ results.matching_skills | length }}</span>
+    </h2>
+    {% if results.matching_skills %}
+      <div class="chip-group">
+        {% for skill in results.matching_skills %}
+          <span class="chip chip-green">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No common skills detected.</p>
+    {% endif %}
+  </div>
+
+  <!-- Missing -->
+  <div class="result-card skill-col">
+    <h2 class="card-title missing-title">
+      ✕ Missing Skills
+      <span class="badge badge-red">{{ results.missing_skills | length }}</span>
+    </h2>
+    {% if results.missing_skills %}
+      <div class="chip-group">
+        {% for skill in results.missing_skills %}
+          <span class="chip chip-red">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No missing skills — great coverage!</p>
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- ── Extra skills ── -->
+{% if results.extra_skills %}
+<div class="result-card">
+  <h2 class="card-title extra-title">
+    + Additional Skills in Your Resume
+    <span class="badge badge-blue">{{ results.extra_skills | length }}</span>
+  </h2>
+  <p class="extra-note">These are on your resume but not mentioned in the JD. They may still impress a human reviewer.</p>
+  <div class="chip-group">
+    {% for skill in results.extra_skills %}
+      <span class="chip chip-blue">{{ skill }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ── Analyse again ── -->
+<div class="cta-row">
+  <a href="{{ url_for('main.index') }}" class="btn-primary">Analyze Another Resume</a>
+</div>
+
+{% endblock %}
